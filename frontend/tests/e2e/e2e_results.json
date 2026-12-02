@@ -1,0 +1,505 @@
+{
+ "results": [
+  {
+   "test": "route / renders",
+   "ok": true,
+   "detail": "1638 chars"
+  },
+  {
+   "test": "route /emergency renders",
+   "ok": true,
+   "detail": "2902 chars"
+  },
+  {
+   "test": "route /check-message renders",
+   "ok": true,
+   "detail": "3023 chars"
+  },
+  {
+   "test": "route /link-scanner renders",
+   "ok": true,
+   "detail": "1501 chars"
+  },
+  {
+   "test": "route /learn renders",
+   "ok": true,
+   "detail": "3165 chars"
+  },
+  {
+   "test": "route /simulator renders",
+   "ok": true,
+   "detail": "1384 chars"
+  },
+  {
+   "test": "route /report renders",
+   "ok": true,
+   "detail": "3723 chars"
+  },
+  {
+   "test": "route /safety-cards renders",
+   "ok": true,
+   "detail": "2248 chars"
+  },
+  {
+   "test": "route /help renders",
+   "ok": true,
+   "detail": "3452 chars"
+  },
+  {
+   "test": "route /does-not-exist renders",
+   "ok": true,
+   "detail": "640 chars"
+  },
+  {
+   "test": "navbar has Link Scanner item",
+   "ok": true,
+   "detail": "['Home', 'Emergency Help', 'Check a Message', 'Check a Link', 'Learn', 'Help & Helplines', 'Complaint Toolkit', 'Scam Safety Cards', 'Scam Simulator', 'Home', 'Emergency Help', 'Check a Message', 'Check a Link', 'Learn', 'Help & Helplines', 'Complaint Toolkit', 'Scam Safety Cards', 'Scam Simulator']"
+  },
+  {
+   "test": "nav click goes to /link-scanner",
+   "ok": true,
+   "detail": "http://127.0.0.1:4173/link-scanner"
+  },
+  {
+   "test": "message page shows 'ML spam prediction'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "message page shows 'Rule-based scam indicators'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "message page shows 'Combined risk assessment'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "message page shows explanation of combination",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "no horizontal overflow on result (1280)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "test": "backend down: rule result still shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "backend down: no fake ML probability",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "link scanner offline fallback shows a result",
+   "ok": true,
+   "detail": "mple\n\nCyber awareness project \u00b7 India\n\nHome\nEmergency Help\nCheck a Message\nCheck a Link\nLearn\nHelp & Helplines\nComplaint Toolkit\nScam Safety Cards\nScam Simulator\n\nSeniorShield provides cybersecurity awareness and guidance. It does not replace official law-enforcement, banking or government services."
+  },
+  {
+   "test": "link scanner offline never says Safe/Malicious",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "empty link input shows an error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "link scanner shows Suspicious for a lookalike on .xyz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "link scanner does not show Malicious without threat intel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "link scanner says threat intel not configured / not completed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "official domain is not 'Malicious'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "no h-overflow / en senior=False w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=False w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=False w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=False w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=False w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=False w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=False w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=False w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=False w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=False w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=False w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=False w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=False w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=False w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=False w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=False w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=False w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=False w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=True w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=True w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=True w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=True w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=True w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=True w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=True w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=True w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=True w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=True w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=True w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=True w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=True w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=True w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=True w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / en senior=True w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message en senior=True w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner en senior=True w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=False w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=False w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=False w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=False w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=False w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=False w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=False w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=False w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=False w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=False w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=False w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=False w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=False w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=False w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=False w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=False w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=False w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=False w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=True w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=True w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=True w=320",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=True w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=True w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=True w=360",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=True w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=True w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=True w=390",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=True w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=True w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=True w=430",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=True w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=True w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=True w=768",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow / hi senior=True w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /check-message hi senior=True w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "no h-overflow /link-scanner hi senior=True w=1280",
+   "ok": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "test": "Hindi link page: mostly Devanagari",
+   "ok": true,
+   "detail": "latin words: ['SeniorShield', 'SeniorShield', 'SeniorShield', 'Paytm', 'Paytm', 'Paytm', 'HTTPS', 'https', 'Paytm', 'HTTPS']"
+  },
+  {
+   "test": "Hindi message page uses Hindi labels",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "console_errors": []
+}

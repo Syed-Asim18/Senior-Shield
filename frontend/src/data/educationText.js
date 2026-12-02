@@ -1,0 +1,47 @@
+// Screen text for the Learn page. Kept in one place so a future translation module can swap it.
+export const EDU_TEXT = {
+  badge: '📘 Learn',
+  heroTitle: 'Learn to Stay Safe Online',
+  heroLead: 'Simple lessons to help you recognize scams, protect your information and use online services safely.',
+  heroReassure: "You don't need to be a technology expert to stay safe.",
+
+  rulesTitle: '5 Rules to Remember',
+  rulesLead: 'If you remember only five things, remember these.',
+  ruleLabel: 'Rule',
+
+  searchTitle: 'What do you want to learn?',
+  searchPlaceholder: 'Search for OTP, UPI, KYC, WhatsApp...',
+  searchClear: 'Clear search',
+  categoriesLabel: 'Filter topics by category',
+  noResults: "Couldn't find that topic. Try OTP, UPI, KYC, WhatsApp or banking.",
+  showAll: 'Show all topics',
+  topicsTitle: 'Lessons',
+  chooseTopic: 'Tap a topic to open its short lesson.',
+  selected: '✔ Selected',
+  topicCount: (n) => (n === 1 ? '1 topic' : `${n} topics`),
+
+  whatIsIt: 'What is it?',
+  howItWorks: 'How does it work?',
+  warningSigns: '⚠️ Warning signs',
+  exampleTitle: 'Real-life example',
+  exampleLabel: 'Example message (made up for learning)',
+  whySuspicious: 'Why this is suspicious',
+  safeResponse: 'Safe response',
+  doTitle: '✅ DO',
+  doSubtitle: 'What should I do?',
+  dontTitle: '❌ DON’T',
+  dontSubtitle: 'What should I NOT do?',
+
+  quizTitle: 'Quick Check',
+  quizCorrect: 'Correct!',
+  quizWrong: 'Not quite.',
+  quizTryAgain: 'You can choose another answer.',
+  quizCorrectMark: '✔ Correct',
+  quizWrongMark: '✖ Not quite',
+
+  nextTitle: 'What to do next',
+  nextLead: 'Learn → Practice → Check → Act. Use these when you need them.',
+  nextPractice: { icon: '🎯', title: 'Practice spotting scams', description: 'Try safe, simulated scam situations. You cannot lose money.' },
+  nextCheck: { icon: '🔍', title: 'Check a suspicious message', description: 'Paste a message and look for warning signs.' },
+  nextAct: { icon: '🚨', title: "I think I've been scammed", description: 'Get step-by-step guidance on what to do now.' },
+}

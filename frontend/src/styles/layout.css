@@ -1,0 +1,52 @@
+.container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--space-3); }
+.container--narrow { max-width: 760px; }
+.section { padding-block: var(--space-4); }
+
+/* ---------- Navbar ---------- */
+.navbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.navbar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 4.75rem; flex-wrap: wrap; }
+.navbar__inner .brand { flex: 1 1 0; min-width: 0; } /* lets the brand shrink so the Menu button stays on the same row */
+.navbar__toggle {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: var(--tap); padding: 0 var(--space-2);
+  font: inherit; font-weight: 700; color: var(--navy-900);
+  background: var(--cyan-100); border: 2px solid var(--navy-900); border-radius: var(--radius); cursor: pointer;
+}
+.navbar__nav { display: none; width: 100%; padding-bottom: var(--space-2); }
+.navbar__nav.is-open { display: block; }
+.navbar__nav ul { display: flex; flex-direction: column; gap: 0.25rem; }
+.navbar__link {
+  display: flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-2);
+  color: var(--navy-900); font-weight: 700; text-decoration: none; border-radius: 10px;
+}
+.navbar__link:hover { background: var(--cyan-100); }
+.navbar__link.active { background: var(--navy-900); color: #fff; }
+
+@media (min-width: 62rem) {
+  .navbar__toggle { display: none; }
+  .navbar__nav { display: block; width: auto; padding: 0; }
+  .navbar__nav ul { flex-direction: row; gap: 0.25rem; }
+  .navbar__link { padding: 0 var(--space-2); font-size: 1.0625rem; }
+}
+
+/* ---------- Footer ---------- */
+.footer { background: var(--navy-900); color: #e8f0f8; padding-block: var(--space-4) var(--space-3); margin-top: var(--space-4); }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+.footer__about p { margin: var(--space-1) 0 0; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0.25rem var(--space-3); }
+.footer__links a { display: inline-flex; align-items: center; min-height: 3rem; color: #fff; }
+.footer__disclaimer { margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 1rem; max-width: 70ch; color: #d3e0ee; }
+
+/* Small phones: keep the brand name fully visible next to the Menu button */
+@media (max-width: 26rem) {
+  .navbar__inner .brand { gap: 0.5rem; }
+  .navbar__inner .brand__icon { font-size: 1.5rem; }
+  .navbar__inner .brand__name { font-size: 1.25rem; }
+  .navbar__inner .brand__tagline { font-size: 0.9375rem; }
+  .navbar__toggle { padding: 0 0.75rem; }
+}
+@media (max-width: 21rem) {
+  .navbar__inner .brand__name { font-size: 1.125rem; }
+  .navbar__inner .brand__tagline { font-size: 0.875rem; }
+  .navbar__toggle [aria-hidden] { display: none; } /* the word "Menu" stays; only the ☰ symbol is dropped */
+}

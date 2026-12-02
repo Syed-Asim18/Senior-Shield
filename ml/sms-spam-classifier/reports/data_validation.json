@@ -1,0 +1,14 @@
+{
+  "path": "/home/claude/sms-spam-classifier/data/raw/SMSSpamCollection",
+  "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "total_lines": 5574,
+  "label_counts": {
+    "ham": 4827,
+    "spam": 747
+  },
+  "malformed_lines": [],
+  "blank_texts": 0,
+  "duplicate_rows": 403,
+  "conflicting_duplicate_texts": 0,
+  "matches_readme_counts": true
+}

@@ -1,0 +1,67 @@
+/* Help page and homepage journey cards (Module 6). Reuses .official-grid / .official-card from emergency.css. */
+
+/* Homepage: Learn, Practice, Check, Get Help */
+.journey { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 40rem) { .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) { .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.journey li { display: flex; }
+.journey-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; width: 100%;
+  padding: var(--space-3); color: var(--ink); text-decoration: none;
+  background: var(--surface); border: 3px solid var(--border); border-top-width: 10px; border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform 0.15s ease;
+}
+.journey-card:hover { transform: translateY(-3px); }
+.journey-card--learn { border-top-color: var(--blue-600); }
+.journey-card--practice { border-top-color: var(--safe); }
+.journey-card--check { border-top-color: var(--orange); }
+.journey-card--help { border-top-color: var(--danger); }
+.journey-card__number {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--navy-900); color: #fff; font-weight: 700;
+}
+.journey-card__icon { font-size: 2.25rem; line-height: 1.2; }
+.journey-card__title { font-size: var(--text-h3); font-weight: 700; line-height: 1.2; color: var(--navy-900); }
+.journey-card__text { flex: 1; }
+.journey-card__cta { margin-top: 0.5rem; font-weight: 700; color: var(--navy-900); text-decoration: underline; text-underline-offset: 4px; }
+.journey-card__cta::after { content: ' ›'; }
+html[data-senior-mode='on'] .journey-card:hover { transform: none; }
+
+/* Help page */
+.help-hero { background: var(--cyan-100); border-bottom: 4px solid var(--blue-600); padding-block: var(--space-4); }
+.help-hero__lead { font-size: var(--text-lead); max-width: 42ch; }
+.help-hero__disclaimer { margin: var(--space-2) 0 0; max-width: 62ch; background: var(--surface); }
+.help-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+@media (min-width: 62rem) { .help-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.help-section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); background: var(--surface); border: 3px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
+.help-section h3 { margin: 0; }
+.help-section .step-list, .help-section .check-list { width: 100%; }
+.help-section .callout { margin: 0; }
+.help-section > .btn { margin-top: auto; }
+.sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 52rem) { .sources { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.source-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); background: var(--surface); border: 3px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
+.source-card h3 { margin: 0; font-size: 1.25rem; }
+.source-card p { margin: 0; }
+.source-card .btn { margin-top: auto; }
+.help-next, .emergency-return { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Simulator: reveals whether the practice message was a scam or a genuine-looking one */
+.sim-result__reveal { margin-block: var(--space-2); padding: var(--space-1) var(--space-2); background: var(--surface); border-left: 8px solid var(--caution); border-radius: 10px; }
+.sim-result__reveal--genuine { border-left-color: var(--safe); }
+.sim-result__reveal p { margin: 0.25rem 0; }
+.verifier-links { margin: var(--space-2) 0 0; }
+
+/* Phones: compact journey cards (icon beside the text) so the homepage stays short */
+@media (max-width: 39.99rem) {
+  .journey { gap: var(--space-1); }
+  .journey-card {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'icon title' 'icon text' 'icon cta';
+    column-gap: var(--space-2); row-gap: 0.125rem; align-items: start; padding: var(--space-2);
+  }
+  .journey-card__icon { grid-area: icon; font-size: 2.25rem; }
+  .journey-card__title { grid-area: title; padding-right: 2.5rem; }
+  .journey-card__text { grid-area: text; flex: none; }
+  .journey-card__cta { grid-area: cta; margin-top: 0.25rem; }
+  .journey-card__number { position: absolute; top: 0.75rem; right: 0.75rem; width: 2rem; height: 2rem; }
+}

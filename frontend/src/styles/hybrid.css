@@ -1,0 +1,71 @@
+/* Hybrid Message Verifier + Link Scanner. Reuses tokens, .btn, .callout, .risk-card, .indicator, .result-block. */
+
+.muted { color: var(--ink-muted); font-size: 1rem; }
+.callout--danger { background: var(--danger-bg); border-color: var(--danger); font-weight: 700; }
+.plain-list { list-style: disc; padding-left: 1.4rem; margin: var(--space-1) 0; }
+.plain-list li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; font-size: 0.95em; background: rgba(11, 37, 69, 0.07); padding: 0.05em 0.35em; border-radius: 6px; }
+.hybrid-status { margin-bottom: var(--space-3); }
+
+/* Tabs between Message Scanner and Link Scanner */
+.scanner-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
+.scanner-tabs__tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; flex: 1 1 12rem;
+  min-height: var(--tap); padding: 0 var(--space-2); font-weight: 700; font-size: 1.125rem; text-decoration: none;
+  color: var(--navy-900); background: var(--surface); border: 3px solid var(--navy-900); border-radius: 999px; text-align: center;
+}
+.scanner-tabs__tab:hover { background: #fff8e1; }
+.scanner-tabs__tab.active { background: var(--navy-900); color: #fff; }
+
+/* Big numbered steps */
+.big-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+@media (min-width: 52rem) { .big-steps { grid-template-columns: repeat(3, 1fr); } }
+.big-steps__item { display: flex; gap: var(--space-2); align-items: flex-start; background: var(--surface); border: 3px solid var(--border); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
+.big-steps__num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--navy-900); color: #fff; font-weight: 700; font-size: 1.375rem; }
+
+.intel-option { margin-top: var(--space-2); }
+.intel-option__label { display: flex; gap: var(--space-1); align-items: flex-start; font-weight: 700; cursor: pointer; }
+.intel-option__label input { flex: none; width: 1.75rem; height: 1.75rem; margin-top: 0.15rem; }
+.intel-option__note { margin: 0.25rem 0 0 2.5rem; max-width: none; }
+
+.example-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.example-chips .btn { width: 100%; }
+@media (min-width: 40rem) { .example-chips .btn { width: auto; } }
+
+/* Link report */
+.link-report { margin-bottom: var(--space-4); }
+.link-report__url { margin: 0 0 var(--space-1); overflow-wrap: anywhere; max-width: none; }
+.action-line { font-size: var(--text-lead); margin-top: 0; }
+.kv-list { margin: 0; }
+.kv { display: grid; grid-template-columns: 1fr; gap: 0.1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.kv dt { font-weight: 700; color: var(--ink-muted); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .kv { grid-template-columns: 14rem 1fr; gap: var(--space-2); } }
+.chain-list { margin: 0.25rem 0 0.75rem; padding-left: 1.4rem; }
+.chain-list li { overflow-wrap: anywhere; margin-bottom: 0.25rem; }
+
+/* Hybrid summary and engine breakdown */
+.hybrid-summary__lead { color: var(--ink-muted); }
+.hybrid-summary__type { font-size: 1.1875rem; }
+.hybrid-summary__sub { margin: var(--space-2) 0 0; }
+.engine-details { border: 3px solid var(--border); border-radius: var(--radius); padding: var(--space-2) var(--space-3); background: var(--surface); }
+.engine-details__summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; min-height: var(--tap); display: flex; align-items: center; color: var(--navy-900); }
+.engine-panel { border-top: 2px solid var(--border); padding-top: var(--space-2); margin-top: var(--space-2); }
+.engine-panel__title { margin: 0 0 var(--space-1); }
+.engine-panel .link-report { margin-bottom: var(--space-3); }
+.prob-bar { height: 1.25rem; border: 2px solid var(--navy-900); border-radius: 999px; background: #fff; overflow: hidden; margin: 0.4rem 0; max-width: 28rem; }
+.prob-bar span { display: block; height: 100%; background: var(--navy-900); }
+
+/* Senior Mode: larger targets and clearer separation; the content itself is already simplified
+   (steps, plain-language summary first, technical details collapsed). */
+html[data-senior-mode='on'] .scanner-tabs__tab { min-height: 4rem; font-size: 1.25rem; }
+html[data-senior-mode='on'] .intel-option__label input { width: 2.25rem; height: 2.25rem; }
+html[data-senior-mode='on'] .engine-details__summary { min-height: 4rem; }
+html[data-senior-mode='on'] .big-steps__item { border-width: 4px; border-color: var(--navy-900); }
+html[data-senior-mode='on'] .kv { grid-template-columns: 1fr; }
+html[data-senior-mode='on'] .example-chips .btn { width: 100%; }
+
+/* Home: four action cards (Check a Link was added). 2x2 on tablets/laptops, one row of four on wide screens.
+   Senior Mode keeps 2x2 so the larger text never gets cramped. */
+@media (min-width: 40rem) { .action-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 80rem) { html:not([data-senior-mode='on']) .action-grid { grid-template-columns: repeat(4, 1fr); } }

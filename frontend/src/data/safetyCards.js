@@ -1,0 +1,456 @@
+// Scam Safety Cards (Module 7): English content. Each card has the same seven parts:
+//   1 looksLike   what the scam looks like
+//   2 signs       warning signs (3 to 5)
+//   3 doList      what to do
+//   4 dontList    what not to do, with the reason
+//   5 acted       what to do if you already acted (one entry per situation)
+//   6 evidence    what to keep
+//   7 help        where to get help: `links` are keys of OFFICIAL_LINKS, `text` are plain pointers
+// `report` is the Complaint Toolkit category that fits the scam. Hindi text is in i18n/hi/safetyCards.js.
+// Nothing here promises that money will be recovered.
+
+export const SAFETY_CARDS = [
+  {
+    id: 'upi-collect',
+    icon: '📲',
+    title: 'UPI collect request and fake refund',
+    summary: 'Told to enter your PIN or scan a QR code "to receive" money.',
+    looksLike:
+      'Someone says they will refund you, send a prize, or pay you for something you are selling. They ask you to approve a "request", scan a QR code or enter your UPI PIN "to receive" the money. Every one of those steps sends money out of your account.',
+    signs: [
+      'You are asked to enter your UPI PIN to receive money. A PIN is never needed to receive money.',
+      'A payment request appears on your phone while someone on a call tells you to approve it.',
+      'You are sent a QR code and told to scan it to get paid.',
+      'A caller says a refund is "stuck" and a small payment must be approved to release it.',
+      'You are shown a screenshot of a payment instead of seeing money arrive in your own account.',
+    ],
+    doList: [
+      'Read the screen carefully. If it says Pay or Send, or shows an amount going out, you are paying, not receiving.',
+      'To check whether you were paid, open your own bank or UPI app and look at the transaction history, or your bank’s SMS or passbook entry.',
+      'For a refund, ask the company to refund to the original payment method, and track it inside the shopping or payment app.',
+      'Decline any request you did not start yourself.',
+      'Take your time. A genuine payer does not mind waiting for the money to show in your account.',
+    ],
+    dontList: [
+      { text: 'Do not enter your UPI PIN to receive money.', why: 'The PIN authorises money going out of your account.' },
+      { text: 'Do not scan a QR code that someone sends you in order to be paid.', why: 'Scanning a QR code is how you pay.' },
+      { text: 'Do not approve a request while a stranger is on the phone.', why: 'You may be paying the scammer.' },
+      { text: 'Do not accept a screenshot as proof of payment.', why: 'Screenshots are easy to fake. Only your own account record counts.' },
+    ],
+    acted: [
+      { id: 'approved', title: 'If you approved a request or entered your PIN', steps: ['Call your bank or payment provider now through an official channel and say the payment was made because of a scam.', 'Call 1930 or report on the official portal as soon as you can. Speed matters.', 'Do not make any more payments, even if the caller says they will "cancel" the first one.', 'Save a screenshot of the transaction with its transaction ID or UTR.', 'Nobody can promise the money will come back. Reporting quickly gives banks and the authorities the best chance to act.'] },
+      { id: 'scanned', title: 'If you only scanned a QR code', steps: ['Close the screen without entering your PIN.', 'Check your transaction history to confirm nothing was sent.'] },
+    ],
+    evidence: ['Screenshot of the transaction, showing the transaction ID or UTR', 'The request or QR code, saved as a screenshot', 'Messages, call log and the phone number or UPI ID of the other person', 'The bank statement entry for the debit'],
+    help: { links: ['helpline', 'portal', 'npciSafety'], text: ['The help or complaint option inside your UPI app or bank app'] },
+    report: 'upi',
+  },
+  {
+    id: 'kyc-suspension',
+    icon: '🏦',
+    title: 'Fake KYC or bank-account suspension',
+    summary: 'A message says your account will be blocked today unless you act.',
+    looksLike:
+      'A message or call says your bank account, SIM card or wallet will be blocked today unless you "update KYC". You are told to click a link, install an app or read out an OTP. The link leads to a copy of a bank website built to capture your details.',
+    signs: [
+      'It says your account will be blocked within hours or "today".',
+      'The link is not your bank’s usual web address, or it is shortened.',
+      'A caller or message asks for an OTP, PIN, card number or password.',
+      'You are asked to install an app to "complete KYC".',
+      'The message is generic and has none of your account details.',
+    ],
+    doList: [
+      'Open your bank’s official app, or type its website address yourself, and see whether any KYC action is pending. You can also visit the branch.',
+      'To speak to the bank, use the number printed on your card or passbook, or on the bank’s official website.',
+      'Save a screenshot of the message for reporting, then ignore it.',
+      'Tell a family member. Scammers want you to act alone and fast.',
+      'Remember that real KYC updates exist. Check independently rather than trusting or rejecting the message on its own.',
+    ],
+    dontList: [
+      { text: 'Do not click the link in the message.', why: 'It may open a copy of the bank website that steals your login.' },
+      { text: 'Do not read out an OTP to anyone who calls you.', why: 'An OTP lets someone approve a payment or log in as you.' },
+      { text: 'Do not install an app a caller or message sends.', why: 'It may give them control of your phone.' },
+      { text: 'Do not call back the number in the message.', why: 'It may connect you to the scammer.' },
+    ],
+    acted: [
+      { id: 'clicked', title: 'If you clicked the link', steps: ['Do not enter any details. Close the page.', 'If a file or app downloaded, delete or uninstall it.', 'Watch your account for unusual entries.'] },
+      { id: 'credentials', title: 'If you entered your login or card details', steps: ['Call your bank through an official channel and ask them to secure the account or card.', 'Change your password and PIN from the official app on a device you trust.', 'Check recent transactions and report any you do not recognise.'] },
+      { id: 'otp', title: 'If you shared an OTP', steps: ['Call your bank immediately through an official channel.', 'Check for any payment or change in the last few minutes.', 'If money was taken, call 1930 and report on the portal.'] },
+    ],
+    evidence: ['The message, with the sender’s number or email address', 'The link, copied as text (do not open it again)', 'Screenshots of any website where you typed details', 'Call log entries, and a note of what you shared'],
+    help: { links: ['helpline', 'portal', 'rbi'], text: ['Your bank’s official app, website or branch'] },
+    report: 'kyc',
+  },
+  {
+    id: 'fake-support',
+    icon: '🎧',
+    title: 'Fake customer support',
+    summary: 'You called a number from a search result and the "agent" asks for codes.',
+    looksLike:
+      'You search for the helpline of a bank, wallet, airline or delivery company and call a number from the results or from a social-media post. The "agent" who answers is a scammer. They ask for OTPs or card details, or ask you to install a remote app to "fix" the problem.',
+    signs: [
+      'The number came from a search result or a social-media post, not from the company’s own app, bill or card.',
+      'The "agent" calls you first about a problem you never reported.',
+      'You are asked for an OTP, PIN, CVV or password to "verify" you.',
+      'You are asked to install a screen-sharing app.',
+      'You are asked to make a "test" or "refund" payment.',
+    ],
+    doList: [
+      'Find contact details inside the company’s official app, on its website (typed by you), or on your card, bill or passbook.',
+      'Prefer in-app support or chat where the company offers it.',
+      'If you are asked for a code, end the call. Genuine support has no need for your OTP, PIN or password.',
+      'Call back using a number you found yourself, on a different phone if you can.',
+    ],
+    dontList: [
+      { text: 'Do not trust a number just because it appears first in search results.', why: 'Scammers pay for adverts and post fake numbers.' },
+      { text: 'Do not share an OTP, PIN, CVV or password with a caller.', why: 'With them, the caller can log in or pay as you.' },
+      { text: 'Do not install a remote-access or screen-sharing app.', why: 'It lets the caller see and control your phone.' },
+      { text: 'Do not pay a "refund fee" or "processing charge".', why: 'A real refund never needs you to pay first.' },
+    ],
+    acted: [
+      { id: 'codes', title: 'If you shared a code, PIN or password', steps: ['Call your bank through an official channel at once.', 'Change the password or PIN from the official app on a trusted device.', 'Report it through the official channels.'] },
+      { id: 'app', title: 'If you installed an app', steps: ['Turn off Wi-Fi and mobile data, then uninstall the app.', 'Use another phone to call your bank.', 'Change passwords from a trusted device.'] },
+      { id: 'paid', title: 'If you made a payment', steps: ['Contact your bank now through an official channel.', 'Call 1930 or report on the portal promptly.', 'Do not pay anything further.'] },
+    ],
+    evidence: ['The number you called, with date and time', 'The search result or post that showed the number', 'Screenshots of any app, payment or message', 'Transaction details if money was sent'],
+    help: { links: ['helpline', 'portal'], text: ['The company’s own complaint channel, found through its official app or website'] },
+    report: 'kyc',
+  },
+  {
+    id: 'whatsapp',
+    icon: '💬',
+    title: 'WhatsApp impersonation and account takeover',
+    summary: '"New number, urgent money needed", or someone asks for your code.',
+    looksLike:
+      'A message from an unknown number uses the photo of your relative or friend and says "new number, urgent help needed". Or a friend’s account that has already been taken over asks you for money, or for a code that has just reached your phone.',
+    signs: [
+      'A "new number" message asks for urgent money and gives a reason why they cannot call.',
+      'You are asked to send the 6-digit code you just received by SMS.',
+      'The photo looks right but the number is new, or they refuse a voice or video call.',
+      'The payment is to an account whose name does not match the person.',
+      'You are told to keep it secret from the family.',
+    ],
+    doList: [
+      'Ring the person on the number you already have saved, or ask another family member.',
+      'Ask a question only the real person can answer.',
+      'Turn on two-step verification in the app’s settings.',
+      'Block and report the fake chat using the app’s own options.',
+      'Tell relatives and friends if your own number is being misused.',
+    ],
+    dontList: [
+      { text: 'Do not send the 6-digit code to anyone, even a "friend".', why: 'That code lets them take over your account.' },
+      { text: 'Do not send money to a new number before checking.', why: 'You cannot tell who is typing.' },
+      { text: 'Do not open links in an urgent message from an "old friend".', why: 'They can lead to fake pages or install harmful apps.' },
+      { text: 'Do not delete the chat before saving screenshots.', why: 'It is the evidence you will need.' },
+    ],
+    acted: [
+      { id: 'sent', title: 'If you sent money', steps: ['Call your bank or payment provider now through an official channel.', 'Call 1930 or report on the official portal promptly.', 'Save the receipt and the chat.'] },
+      { id: 'lost', title: 'If you shared a code or lost access to your account', steps: ['Enter your number in the app again and log in with the new code to take the account back.', 'Turn on two-step verification.', 'Tell your contacts not to send money to anyone using your number.', 'If you cannot get in, use the help option in the app.'] },
+    ],
+    evidence: ['Screenshots of the fake profile and its number', 'The chat, including the request for money', 'Payment receipt and transaction ID if money was sent', 'Details of the real person being impersonated'],
+    help: { links: ['helpline', 'portal'], text: ['The "Report" and Help options inside WhatsApp or the social-media app'] },
+    report: 'impersonation',
+  },
+  {
+    id: 'digital-arrest',
+    icon: '🚔',
+    title: 'Fake police calls and "digital arrest" threats',
+    summary: 'A "police officer" says you are under arrest on a video call.',
+    looksLike:
+      'A caller, sometimes on video with a uniform or office behind them, says a parcel in your name held illegal items, or your Aadhaar or SIM was used in a crime. They say you are under "digital arrest", must stay on the call, tell nobody, and move money to a "safe" or "verification" account. The Government of India has publicly warned people about calls of this kind.',
+    signs: [
+      'Threats of immediate arrest, a court case or a frozen account.',
+      'You are told to stay on the call or video and tell nobody.',
+      'You are asked to move money to a "safe" or "verification" account.',
+      'A uniform, badge, ID card or office background is offered as proof. These are easy to fake.',
+      'The number on your screen looks official. A displayed number does not prove who is calling.',
+    ],
+    doList: [
+      'Hang up. You are always allowed to end a call.',
+      'Tell a family member or neighbour straight away, even if you were told to keep it secret.',
+      'If you are worried that a real case exists, contact your local police station or the department yourself, using details from its official website, or go there in person.',
+      'If you were threatened or lost money, call 1930.',
+      'Remember that a displayed number, a uniform or a video call does not establish identity.',
+    ],
+    dontList: [
+      { text: 'Do not stay on a call or video because you are told you cannot leave.', why: 'The pressure and isolation are how the scam works.' },
+      { text: 'Do not move money to any "safe account".', why: 'Genuine authorities do not ask you to do this.' },
+      { text: 'Do not give Aadhaar, PAN, bank details or an OTP over the phone.', why: 'They can be used to open accounts or empty yours.' },
+      { text: 'Do not argue with or confront the caller.', why: 'Simply end the call. You do not owe them an answer.' },
+    ],
+    acted: [
+      { id: 'money', title: 'If you moved money', steps: ['Call your bank at once through an official channel and tell them it was a scam.', 'Call 1930 or report on the official portal immediately.', 'Save the payment details and the caller’s number.'] },
+      { id: 'documents', title: 'If you shared documents or personal details', steps: ['Note exactly what you shared.', 'Tell your bank, and report it on the official portal.', 'Watch for accounts, loans or SIMs you did not apply for.'] },
+      { id: 'still', title: 'If you are still on the call and frightened', steps: ['End the call now. You may switch the phone off.', 'Tell someone near you. If you feel unsafe, contact your local police station.'] },
+    ],
+    evidence: ['The caller’s number, and the call log', 'Screenshots of any video call, ID or documents they showed', 'Messages or documents you were sent or sent back', 'Payment records if money moved'],
+    help: { links: ['helpline', 'portal'], text: ['Your local police station, using the address from its official website', 'A family member or trusted neighbour'] },
+    report: 'impersonation',
+  },
+  {
+    id: 'courier',
+    icon: '📦',
+    title: 'Fake courier, customs or parcel-delivery scam',
+    summary: 'A message says a parcel is held and asks for a small fee.',
+    looksLike:
+      'A message or call says a parcel is held because the address is incomplete, customs duty is unpaid, or illegal items were found. A link or a caller asks for a small fee or card details, or threatens legal action.',
+    signs: [
+      'A parcel you are not expecting, or a courier you did not use.',
+      'The link is not the courier’s official website, and it asks for card details for a tiny fee.',
+      'Customs, drugs or police threats about a parcel.',
+      'Pressure to pay today.',
+      'A request for an OTP over a call or message to "confirm delivery".',
+    ],
+    doList: [
+      'Check your orders in the shopping app, or on the courier’s official website or app, typing the tracking number yourself.',
+      'Ask the family whether someone sent you a parcel.',
+      'If you expect a parcel, ask the sender for the tracking number.',
+      'Give a delivery OTP only to the delivery person standing at your door for an order you placed. Never over a call or message.',
+    ],
+    dontList: [
+      { text: 'Do not pay a fee through a link in a message.', why: 'The page may be a copy built to collect your card details.' },
+      { text: 'Do not enter card details to "reschedule" a delivery from an SMS link.', why: 'Real couriers let you reschedule in their own app.' },
+      { text: 'Do not transfer money because of a threat about illegal items.', why: 'Authorities do not settle cases through a payment to a stranger.' },
+      { text: 'Do not install an app from the message.', why: 'It may be harmful or give access to your phone.' },
+    ],
+    acted: [
+      { id: 'paid', title: 'If you paid a fee', steps: ['Contact your bank or payment provider through an official channel.', 'Save the receipt and the page address.', 'Report it on the official portal, or call 1930.'] },
+      { id: 'card', title: 'If you entered card details', steps: ['Call your bank through an official channel and ask them to block the card.', 'Check your statement for unfamiliar entries.'] },
+    ],
+    evidence: ['The SMS, with the sender ID or number', 'The link, copied as text', 'The payment receipt and transaction reference', 'The tracking number and screenshots of the page'],
+    help: { links: ['helpline', 'portal'], text: ['The courier’s official website or app', 'The support option in the shopping app you used'] },
+    report: 'shopping',
+  },
+  {
+    id: 'job',
+    icon: '💼',
+    title: 'Fake job and work-from-home offers',
+    summary: 'Easy pay for simple tasks, then a fee or a "deposit".',
+    looksLike:
+      'A "recruiter" on chat or SMS offers easy work-from-home pay for liking videos or rating products. After small early "earnings", you are asked to pay for registration, training or a "task upgrade", or to unlock your balance.',
+    signs: [
+      'The offer arrived unasked and pays a lot for simple tasks.',
+      'Payment is demanded for registration, training, a kit, an interview or guaranteed placement.',
+      'The recruiter uses only chat apps and a free email address, and the company cannot be traced.',
+      'Screenshots of other people’s earnings are offered as proof.',
+      'A small payout early on is followed by pressure to deposit more.',
+    ],
+    doList: [
+      'Look up the company through its official website or a trusted job portal and call its published number.',
+      'Check that the recruiter’s email address matches the company’s website.',
+      'Ask for a written offer, and do not pay until you have checked the employer yourself.',
+      'Talk to a family member before sharing documents or paying.',
+    ],
+    dontList: [
+      { text: 'Do not pay to be hired.', why: 'Genuine employers do not usually charge you for a job. Any fee deserves careful checking first.' },
+      { text: 'Do not trust earnings screenshots or testimonials.', why: 'They are easy to make up.' },
+      { text: 'Do not share Aadhaar, PAN or bank details before you have verified the employer.', why: 'They can be misused.' },
+      { text: 'Do not deposit money to "unlock" earnings.', why: 'That is how the loss grows.' },
+    ],
+    acted: [
+      { id: 'fee', title: 'If you paid a registration or training fee', steps: ['Stop paying. Do not send more money to "release" the first payment.', 'Save the receipt and every message.', 'Contact your bank, then report on the official portal or call 1930.'] },
+      { id: 'documents', title: 'If you shared documents or bank details', steps: ['Tell your bank and watch your accounts.', 'Report it on the official portal.'] },
+      { id: 'forwarding', title: 'If you were asked to receive and forward money', steps: ['Stop. Moving other people’s money can involve you in a crime.', 'Tell your bank and report it through the official channels.'] },
+    ],
+    evidence: ['The job offer, advertisement and chat history', 'The recruiter’s number, email and any company name used', 'Payment receipts and transaction references', 'A dated list of what happened'],
+    help: { links: ['helpline', 'portal'], text: ['The report option on the job portal where you found the offer'] },
+    report: 'shopping',
+  },
+  {
+    id: 'investment',
+    icon: '📈',
+    title: 'Investment and guaranteed-profit schemes',
+    summary: 'Guaranteed returns, profit screens, and fees to withdraw.',
+    looksLike:
+      'An "adviser" or group promises fixed or very high returns, shows impressive profit screens and urges you to invest quickly. Later, withdrawing needs extra "tax", "unlock" or "recovery" fees.',
+    signs: [
+      'Guaranteed or unusually high returns in a short time.',
+      'Pressure to act today, or to bring in friends and family.',
+      'A trading app or website you were sent by a group, not one you found yourself.',
+      'Profit shown on screen, but withdrawal is blocked or needs more money.',
+      'Contact began through an unsolicited chat or group.',
+    ],
+    doList: [
+      'Check whether the person or firm is registered with the relevant financial regulator, using the regulator’s own website.',
+      'Slow down. Discuss it with a family member or an independent registered adviser.',
+      'Invest only through channels you started yourself, not links from groups.',
+      'Keep all payment records and messages.',
+    ],
+    dontList: [
+      { text: 'Do not pay extra tax, unlock or recovery fees to withdraw money.', why: 'It is the usual second trap, and it will not release the first payment.' },
+      { text: 'Do not treat a balance shown on a screen as proof of money.', why: 'Screens can show any number.' },
+      { text: 'Do not bring in relatives or friends.', why: 'They could lose money too.' },
+      { text: 'Do not give remote access or app permissions to an "adviser".', why: 'It exposes your banking.' },
+    ],
+    acted: [
+      { id: 'invested', title: 'If you invested money', steps: ['Stop paying anything more.', 'Save payment records, messages and screenshots.', 'Contact your bank, then report on the official portal or call 1930.'] },
+      { id: 'fees', title: 'If you paid fees to withdraw', steps: ['Stop. A further payment will not release the first.', 'Report it, and be careful of anyone who offers to recover it for a fee.'] },
+    ],
+    evidence: ['The platform’s name and web address', 'Payment records and transaction references', 'Chats, emails and adverts, with the promised returns', 'Screenshots of balances and withdrawal screens'],
+    help: { links: ['helpline', 'portal', 'rbi'], text: ['The relevant financial regulator’s official complaint process'] },
+    report: 'investment',
+  },
+  {
+    id: 'shopping',
+    icon: '🛒',
+    title: 'Online shopping and fake payment screenshots',
+    summary: 'A fake shop takes advance payment, or a "buyer" shows a fake screenshot.',
+    looksLike:
+      'As a buyer, a shop or social-media seller takes advance payment and vanishes. As a seller, a "buyer" sends a fake payment screenshot, or asks you to scan a QR code to "receive" money, then asks you to ship the goods.',
+    signs: [
+      'Prices far below normal, "limited stock", and only advance payment is accepted.',
+      'The seller moves the chat off the platform or asks for payment to a personal account.',
+      'The buyer sends a screenshot instead of money arriving in your account.',
+      'The website is new, has no address or contact, or copies a known brand with small spelling changes.',
+      'There is no return or refund policy.',
+    ],
+    doList: [
+      'Confirm in your own bank or UPI app that the money has arrived before sending goods.',
+      'Use cash on delivery or the platform’s own protected checkout where you can.',
+      'Look for reviews in more than one place, a real address and a phone number.',
+      'Read the return policy before paying.',
+      'Take screenshots of the advert, listing and chat before they disappear.',
+    ],
+    dontList: [
+      { text: 'Do not send goods because of a screenshot or SMS.', why: 'Only your own account record shows money has arrived.' },
+      { text: 'Do not scan a QR code to "receive" money.', why: 'Scanning a QR code pays someone.' },
+      { text: 'Do not pay a personal account when a seller pulls you off the platform.', why: 'You lose the platform’s protection.' },
+      { text: 'Do not give card details or an OTP for a "refund" or "verification".', why: 'A real refund goes back to your original payment method.' },
+    ],
+    acted: [
+      { id: 'paid', title: 'If you paid in advance', steps: ['Contact your bank or payment provider through an official channel.', 'Save the receipt, the listing and the chat.', 'Report it on the official portal, or call 1930.'] },
+      { id: 'shipped', title: 'If you already sent the goods', steps: ['Save the buyer’s details and the shipping record.', 'Check your account: if no money is there, tell your bank and report.'] },
+    ],
+    evidence: ['The advert or listing, with its web address and price', 'Order number and chat history', 'Payment receipts and transaction references', 'Seller’s phone number, account and website details'],
+    help: { links: ['helpline', 'portal'], text: ['The platform’s report or complaint option', 'Your bank’s official channel'] },
+    report: 'shopping',
+  },
+  {
+    id: 'remote-access',
+    icon: '🖥️',
+    title: 'Remote-access and screen-sharing scams',
+    summary: 'A caller asks you to install an app or share your screen.',
+    looksLike:
+      'A caller or message claims to be from a bank, telecom company or tech support and asks you to install an app or share your screen "to fix a problem" or "cancel a payment". Once connected, they can see your screen, including OTPs and banking apps, and may control the device.',
+    signs: [
+      'A stranger asks you to install an app, or to read out a code that appears in an app.',
+      'They insist you stay on the call and open your banking app.',
+      'They ask you to make a "test" payment.',
+      'They ask you to hide notifications or turn the screen away.',
+      'The excuse is a refund, a SIM problem, or an unpaid bill.',
+    ],
+    doList: [
+      'End the call. Real support does not need to see or control your screen unless you asked for it.',
+      'If you are already connected, turn off Wi-Fi and mobile data (or use airplane mode) to cut the connection.',
+      'Uninstall the app: Settings, then Apps, choose the app, then Uninstall.',
+      'Call your bank from another trusted phone, using its official number.',
+      'Change passwords from a trusted device after the app is removed.',
+    ],
+    dontList: [
+      { text: 'Do not open banking, UPI or email while a stranger is viewing or controlling your phone.', why: 'They can see passwords, PINs and OTPs.' },
+      { text: 'Do not move money to "protect" it.', why: 'It is the scammer’s account.' },
+      { text: 'Do not give the code or ID that the app shows you.', why: 'It is how they connect to your device.' },
+      { text: 'Do not stay on the call.', why: 'Ending it is safe. Nothing bad happens to you for hanging up.' },
+    ],
+    acted: [
+      { id: 'connected', title: 'If the person is still connected', steps: ['Turn off Wi-Fi and mobile data, or switch on airplane mode.', 'Close the app and uninstall it.', 'Use another phone to call your bank.'] },
+      { id: 'banking', title: 'If you opened banking or UPI while they were connected', steps: ['Call your bank through an official channel from another phone.', 'Change passwords and PINs from a trusted device.', 'Check recent transactions and report any you do not recognise.'] },
+      { id: 'codes', title: 'If you shared codes', steps: ['Tell your bank straight away.', 'Report on the official portal, or call 1930 if money was taken.'] },
+    ],
+    evidence: ['The name of the app, if you know it, and the time it was installed', 'The number that called you, and messages', 'Bank alerts and statement entries', 'A note of what you shared or allowed'],
+    help: { links: ['helpline', 'portal', 'rbi'], text: ['Your bank’s official helpline, from another phone', 'Someone you trust who can check your phone with you'] },
+    report: 'remote',
+  },
+  {
+    id: 'credentials',
+    icon: '🔑',
+    title: 'OTP, PIN, CVV and credential theft',
+    summary: 'Each number has one job. Giving it away hands that job to someone else.',
+    looksLike:
+      'Someone asks for a code or number "to verify", "to refund" or "to avoid blocking". Each number has one job, and giving it away hands over the power to do that job.',
+    explainer: [
+      { term: 'OTP (one-time password)', meaning: 'A code that approves a login or a payment. Whoever has the code can approve it.' },
+      { term: 'UPI PIN', meaning: 'Your secret number for paying from your account. Needed only to pay, never to receive.' },
+      { term: 'Card PIN', meaning: 'Lets someone withdraw cash or pay with your physical card.' },
+      { term: 'CVV (back of card)', meaning: 'With the card number and expiry, lets someone pay online with your card.' },
+      { term: 'Password', meaning: 'Lets someone log in to your account as you.' },
+    ],
+    signs: [
+      'A caller or message asks for an OTP, PIN, CVV or password for any reason.',
+      '"Refund", "cashback" or "KYC" is given as the reason for needing a code.',
+      'You receive a code you did not ask for.',
+      'You are asked to read a code from a message aloud.',
+      'A link asks you to type your card or PIN details.',
+    ],
+    doList: [
+      'Treat every OTP as a key. Share it with nobody.',
+      'Read the whole OTP message. It often says what the code is for and the amount.',
+      'If a code arrives that you did not ask for, ignore it and consider changing your password.',
+      'Enter card details only on a website you opened yourself.',
+      'Change a PIN or password only inside the official app or website.',
+    ],
+    dontList: [
+      { text: 'Do not read out an OTP to anyone, even someone who says they are from your bank.', why: 'Bank staff do not need it, and the code lets someone approve payments as you.' },
+      { text: 'Do not type your UPI PIN on a page you reached from a call or message.', why: 'It sends your PIN straight to the scammer.' },
+      { text: 'Do not give card number, expiry and CVV together to anyone on a call.', why: 'It is everything needed to pay with your card.' },
+      { text: 'Do not paste an OTP, PIN, CVV or password into any website, chat or checker, including SeniorShield.', why: 'No genuine service needs them, and SeniorShield never asks for them.' },
+    ],
+    acted: [
+      { id: 'otp', title: 'If you shared an OTP', steps: ['Call your bank immediately through an official channel.', 'Check for any payment made in the last few minutes.', 'If money was taken, call 1930 and report on the portal.'] },
+      { id: 'pin', title: 'If you shared a UPI PIN or card PIN', steps: ['Call your bank or payment provider now and ask them to secure the account or card.', 'Change the PIN in the official app.', 'Report it through the official channels.'] },
+      { id: 'card', title: 'If you shared card details or CVV', steps: ['Call your bank and ask them to block the card.', 'Check your statement and tell the bank about anything you do not recognise.'] },
+      { id: 'password', title: 'If you shared a password', steps: ['Change it now using the official app or website on a trusted device.', 'Change the same password anywhere else you used it.'] },
+    ],
+    evidence: ['The message or call details that asked for the code', 'A note of exactly what you shared and when', 'Bank alerts for any transaction that followed', 'Statement entries'],
+    help: { links: ['helpline', 'portal', 'rbi'], text: ['Your bank’s official app or helpline number from your card'] },
+    report: 'kyc',
+  },
+  {
+    id: 'recovery-agents',
+    icon: '🪤',
+    title: 'Fake recovery agents',
+    summary: 'After a loss, someone offers to get your money back for a fee.',
+    looksLike:
+      'After you lose money, someone contacts you, or you find them online, claiming to be a lawyer, officer, cyber expert or "recovery team" who can get it back for an advance fee. They may ask for remote access or bank logins. It is a second scam aimed at the same victim.',
+    signs: [
+      'They contact you soon after you reported or posted about your loss.',
+      'They guarantee that you will get the money back.',
+      'They ask for a fee up front: "processing", "tax" or "court charges".',
+      'They ask for card details, passwords or remote access.',
+      'They claim a link to your bank, the police or the portal, but contact you through a chat app.',
+    ],
+    doList: [
+      'Report through the official channels yourself. They do not need a middleman.',
+      'Verify any lawyer or service independently, using details you find yourself.',
+      'Keep your complaint reference and ask your bank or the authorities about its status.',
+      'Tell a family member about any offer that arrives.',
+    ],
+    dontList: [
+      { text: 'Do not pay a fee to anyone who guarantees recovery.', why: 'Nobody can honestly guarantee it, and legitimate complaint channels do not.' },
+      { text: 'Do not share passwords, card details, OTPs or remote access.', why: 'It would let them take more.' },
+      { text: 'Do not click links from someone who says they work for the portal.', why: 'They may lead to fake pages.' },
+      { text: 'Do not accept a "refund" that needs you to pay first.', why: 'Refunds do not work that way.' },
+    ],
+    acted: [
+      { id: 'fee', title: 'If you paid a recovery fee', steps: ['Stop paying anything more.', 'Contact your bank through an official channel and save the receipt.', 'Report it on the official portal, or call 1930.'] },
+      { id: 'access', title: 'If you gave credentials or remote access', steps: ['Turn off Wi-Fi and mobile data, and uninstall any app they asked for.', 'Call your bank from another phone.', 'Change passwords from a trusted device.'] },
+    ],
+    evidence: ['Messages and call details from the "agent"', 'Any payment receipt or transaction reference', 'The profile, number or website they used', 'Your original complaint reference'],
+    help: { links: ['helpline', 'portal'], text: ['Your bank’s official channel', 'The authority that has your original complaint'] },
+    report: 'shopping',
+  },
+]
+
+// Links from the Emergency Help situations to a safety card and a Complaint Toolkit category.
+export const EMERGENCY_LINKS = {
+  'money-deducted': { card: 'upi-collect', report: 'upi' },
+  'bank-impersonation': { card: 'kyc-suspension', report: 'kyc' },
+  'otp-pin-password': { card: 'credentials', report: 'kyc' },
+  'upi-payment': { card: 'upi-collect', report: 'upi' },
+  'delivery-refund': { card: 'courier', report: 'shopping' },
+  'lottery-prize': { card: null, report: 'shopping' },
+  'job-investment': { card: 'job', report: 'shopping' },
+  'phone-call': { card: 'fake-support', report: 'impersonation' },
+  'whatsapp-sms': { card: 'whatsapp', report: 'impersonation' },
+  'not-sure': { card: null, report: 'attempt' },
+}

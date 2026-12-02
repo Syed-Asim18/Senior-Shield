@@ -1,0 +1,84 @@
+/* Scam Simulator (Module 5). Reuses .quiz-option (learn.css), .callout, .check-list and .btn. */
+
+.sim-hero { background: var(--safe-bg); border-bottom: 4px solid var(--safe); padding-block: var(--space-4); }
+.sim-hero__lead { font-size: var(--text-lead); max-width: 42ch; }
+.sim-hero__reassure { font-size: var(--text-lead); font-weight: 700; color: var(--navy-900); max-width: 48ch; margin: 0; }
+
+/* Progress */
+.sim-progress { margin-bottom: var(--space-3); }
+.sim-progress__text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem var(--space-2); margin-bottom: 0.5rem; }
+.sim-progress__track { height: 1.25rem; background: #fff; border: 3px solid var(--navy-900); border-radius: 999px; overflow: hidden; }
+.sim-progress__fill { height: 100%; background: var(--blue-600); }
+
+/* Scenario card */
+.sim-card { background: var(--surface); border: 3px solid var(--navy-900); border-radius: var(--radius); padding: var(--space-3); box-shadow: var(--shadow); }
+.sim-card__title { margin-bottom: var(--space-2); scroll-margin-top: 7rem; }
+.sim-card__title:focus { outline: none; box-shadow: none; }
+.sim-card__category { display: block; font-size: 1rem; font-weight: 700; color: var(--blue-600); margin-bottom: 0.25rem; }
+.sim-card__question { margin-top: var(--space-3); }
+
+/* Phone-style message */
+.phone { margin: 0; border: 3px solid var(--navy-900); border-radius: 1.5rem; overflow: hidden; background: var(--bg); }
+.phone__label { display: flex; flex-direction: column; gap: 0.25rem; padding: var(--space-1) var(--space-2); background: var(--caution-bg); border-bottom: 3px solid var(--caution); color: var(--ink); font-size: 1rem; }
+.phone__label strong { color: var(--caution); overflow-wrap: anywhere; }
+.phone__screen { padding: var(--space-2); }
+.phone__channel { margin: 0; font-weight: 700; color: var(--ink-muted); }
+.phone__sender { margin: 0 0 var(--space-1); font-weight: 700; color: var(--navy-900); overflow-wrap: anywhere; }
+.phone__bubble { margin: 0; padding: var(--space-2); background: #fff; border: 2px solid var(--border); border-radius: 1rem 1rem 1rem 0.25rem; }
+.phone__bubble p { margin: 0; max-width: none; overflow-wrap: anywhere; }
+.phone--call .phone__bubble, .phone--video .phone__bubble { background: #eef6ff; border-radius: 1rem; }
+.phone--call .phone__channel::before { content: '📞 '; }
+.phone--video .phone__channel::before { content: '📹 '; }
+.phone__action { margin-top: var(--space-1) !important; padding: 0.5rem var(--space-2); text-align: center; font-weight: 700; color: var(--navy-700); border: 2px dashed var(--navy-700); border-radius: 10px; background: var(--cyan-100); }
+
+/* Choice states (extends .quiz-option) */
+.quiz-option[aria-disabled='true'] { cursor: default; }
+.quiz-option[aria-disabled='true']:hover { background: var(--surface); }
+.quiz-option.is-correct[aria-disabled='true']:hover { background: var(--safe-bg); }
+.quiz-option.is-wrong[aria-disabled='true']:hover { background: var(--danger-bg); }
+.quiz-option.is-best { background: var(--safe-bg); border-color: var(--safe); border-style: dashed; }
+.quiz-option.is-best .quiz-option__mark { color: var(--safe); }
+
+/* Result */
+.sim-result { margin-top: var(--space-3); padding: var(--space-3); border: 3px solid; border-radius: var(--radius); }
+.sim-result--safe { background: var(--safe-bg); border-color: var(--safe); }
+.sim-result--risk { background: var(--caution-bg); border-color: var(--caution); }
+.sim-result__title { margin-bottom: var(--space-1); scroll-margin-top: 7rem; }
+.sim-result__title:focus { outline: none; box-shadow: none; }
+.sim-result__lead { font-size: var(--text-lead); font-weight: 700; }
+.sim-result h4 { margin: var(--space-2) 0 var(--space-1); font-size: 1.25rem; }
+.sim-result .callout { background: var(--surface); }
+.sim-result .btn { margin-top: var(--space-2); }
+.sim-result__habit { font-weight: 700; }
+
+/* Summary */
+.sim-summary { background: var(--surface); border: 3px solid var(--navy-900); border-radius: var(--radius); padding: var(--space-3); }
+.sim-summary__title { scroll-margin-top: 7rem; }
+.sim-summary__title:focus { outline: none; box-shadow: none; }
+.sim-summary__lead { font-size: var(--text-lead); }
+.sim-summary__score { font-size: var(--text-h2); font-weight: 700; color: var(--navy-900); margin-bottom: var(--space-1); }
+.sim-summary__remember { font-weight: 700; font-size: var(--text-lead); }
+.sim-summary__list { display: grid; gap: 0.5rem; margin-bottom: var(--space-3); }
+.sim-summary__list li { display: flex; flex-wrap: wrap; gap: 0.25rem var(--space-1); padding: 0.5rem var(--space-2); background: var(--bg); border-radius: 10px; }
+.sim-summary__mark { font-weight: 700; white-space: nowrap; }
+.sim-summary__actions { display: flex; flex-direction: column; gap: var(--space-2); }
+.sim-summary__actions .btn { width: 100%; }
+@media (min-width: 40rem) {
+  .sim-card, .sim-summary { padding: var(--space-4); }
+  .sim-summary__actions { flex-direction: row; flex-wrap: wrap; }
+  .sim-summary__actions .btn { width: auto; }
+}
+
+
+@media (max-width: 39.99rem) {
+  .sim-card, .sim-result, .sim-summary { padding: var(--space-2); }
+}
+
+/* Phones: less padding inside the message mockup so the text gets more width */
+@media (max-width: 39.99rem) {
+  .sim-card { padding-inline: var(--space-1); }
+  .phone { border-radius: 1rem; }
+  .phone__screen { padding: var(--space-1); }
+  .phone__bubble { padding: var(--space-1) var(--space-2); }
+  .sim-result { padding-inline: var(--space-2); }
+}

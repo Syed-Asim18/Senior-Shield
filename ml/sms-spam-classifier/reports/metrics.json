@@ -1,0 +1,95 @@
+{
+  "project_version": "1.0.0",
+  "selected_model": "linear_svm_calibrated",
+  "decision_threshold": 0.5,
+  "labels": {
+    "0": "ham",
+    "1": "spam"
+  },
+  "dataset": {
+    "source": "UCI SMS Spam Collection v.1 (uploaded original file)",
+    "path": "/home/claude/sms-spam-classifier/data/raw/SMSSpamCollection",
+    "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+    "raw_rows": 5574,
+    "raw_label_counts": {
+      "ham": 4827,
+      "spam": 747
+    },
+    "matches_readme_counts": true,
+    "exact_duplicates_removed": 403,
+    "rows_used": 5171,
+    "label_counts_used": {
+      "ham": 4518,
+      "spam": 653
+    }
+  },
+  "split": {
+    "test_size": 0.2,
+    "seed": 42,
+    "train": 4136,
+    "test": 1035
+  },
+  "cv_scores_on_train": {
+    "logreg": {
+      "precision": 0.9879857692001582,
+      "recall": 0.9463003663003663,
+      "f1": 0.9663889459127126
+    },
+    "linear_svm_calibrated": {
+      "precision": 0.991927516772974,
+      "recall": 0.9463003663003663,
+      "f1": 0.9683214516827832
+    },
+    "naive_bayes": {
+      "precision": 0.9935936615732881,
+      "recall": 0.8792490842490842,
+      "f1": 0.9326157353773545
+    }
+  },
+  "heldout_test_scores": {
+    "logreg": {
+      "precision_spam": 0.96875,
+      "recall_spam": 0.9465648854961832,
+      "f1_spam": 0.9575289575289575,
+      "roc_auc": 0.9985391474701074,
+      "pr_auc": 0.992103072700289,
+      "confusion": {
+        "tn": 900,
+        "fp": 4,
+        "fn": 7,
+        "tp": 124
+      }
+    },
+    "linear_svm_calibrated": {
+      "precision_spam": 0.9763779527559056,
+      "recall_spam": 0.9465648854961832,
+      "f1_spam": 0.9612403100775194,
+      "roc_auc": 0.998919138012565,
+      "pr_auc": 0.993726407525523,
+      "confusion": {
+        "tn": 901,
+        "fp": 3,
+        "fn": 7,
+        "tp": 124
+      }
+    },
+    "naive_bayes": {
+      "precision_spam": 0.9831932773109243,
+      "recall_spam": 0.8931297709923665,
+      "f1_spam": 0.936,
+      "roc_auc": 0.9900442477876107,
+      "pr_auc": 0.9735010400724216,
+      "confusion": {
+        "tn": 902,
+        "fp": 2,
+        "fn": 14,
+        "tp": 117
+      }
+    }
+  },
+  "note": "Test scores are from models fit on the 80% train split only; the shipped model is refit on all de-duplicated rows, so it has no separate unseen score.",
+  "env": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1"
+  }
+}

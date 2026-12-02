@@ -1,0 +1,26 @@
+// Made-up demo messages for learning. Clicking one fills the text box; it is not checked until
+// the person presses "Check Message". Use "[OTP]" style placeholders, never real codes.
+export const EXAMPLE_MESSAGES = [
+  { id: 'prize', icon: '🎁', title: 'Prize Scam', kind: 'scam',
+    text: 'Congratulations! You have won ₹50,000. Pay ₹3,000 processing fee to claim your prize.' },
+  { id: 'kyc', icon: '🏦', title: 'Bank / KYC Scam', kind: 'scam',
+    text: 'Your bank account will be blocked today. Complete KYC immediately using this link.' },
+  { id: 'otp', icon: '🔐', title: 'OTP Scam', kind: 'scam',
+    text: 'I am calling from your bank. Tell me the OTP you just received to verify your account.' },
+  { id: 'upi', icon: '💳', title: 'UPI Scam', kind: 'scam',
+    text: 'Enter your UPI PIN to receive ₹5,000.' },
+  { id: 'delivery', icon: '📦', title: 'Delivery Scam', kind: 'scam',
+    text: 'Your parcel is held at customs. Pay ₹99 immediately using this link.' },
+  { id: 'job', icon: '💼', title: 'Job Scam', kind: 'scam',
+    text: 'Work from home and earn ₹5,000 daily. Pay ₹499 registration fee to start.' },
+  { id: 'investment', icon: '📈', title: 'Investment Scam', kind: 'scam',
+    text: 'Invest ₹10,000 today and receive a guaranteed ₹50,000 return.' },
+  { id: 'impersonation', icon: '⚠️', title: 'Impersonation', kind: 'scam',
+    text: 'This is a police officer. Your Aadhaar has been linked to an illegal transaction. Pay immediately to avoid arrest.' },
+  { id: 'genuine-order', icon: '✅', title: 'Genuine-looking order message', kind: 'genuine',
+    text: 'Your order has been shipped. You can check its status through the official app.' },
+  { id: 'genuine-otp', icon: '✅', title: 'Genuine-looking OTP message', kind: 'genuine',
+    text: 'Your OTP for the transaction you initiated is [OTP]. Do not share this code with anyone.' },
+  { id: 'genuine-statement', icon: '✅', title: 'Genuine-looking bank notice', kind: 'genuine',
+    text: 'Your monthly bank statement is now available in your banking app.' },
+]
